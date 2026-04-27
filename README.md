@@ -150,6 +150,23 @@ python3 dtm.py \
     --log-file /home/ubuntu/exp1/run1/1to1/dtm.log
 ```
 
+The log file it is essential to gather some analysis metrics. We recommend to mantain a directory structure similar to this (where 1toX is the folder which contians the log for an experiment with X NDTs):
+
+- exp1/
+    - run1/
+        - 1to1/
+            - dtm.log
+        - 1to2/
+            - dtm.log
+        - 1to16/
+        - 1to64/
+    - run2/
+        - 1to1/
+        - 1to64/
+    - run3/
+    - run4/
+    - run5/
+
 ### 5. Run the ONM (PC1-VM ON)
 The ONM can be run as follows:
 ```bash
@@ -180,6 +197,14 @@ set r1 r2 down 0 0 1000
 mnexec -a $(pgrep -f "mininet:r1") ping r2
 # you should notice that r2 is unreachable from r1. 
 # You can bring the link up again from the ONM and re-test.
+```
+
+## Analyse the results obtained from Exp1
+The metrics that can be gathered in the Experiment 1 are related with the ONM-DTM synchronization latency. To obtain the metrics you can run the analysis script:
+```bash
+python3 experiment_1.py \
+    --logs /home/ubuntu/exp1/ \
+    --out  /home/ubuntu/exp1/results/
 ```
 
 
